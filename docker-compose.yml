@@ -1,0 +1,14 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file: ./backend/.env
+    ports: ["8000:8000"]
+    volumes: ["./backend/data:/app/backend/data", "./backend/models:/app/backend/models"]
+  frontend:
+    build: ./frontend
+    ports: ["5173:5173"]
+    depends_on: [backend]
+    environment:
+      VITE_API_TARGET: http://backend:8000
