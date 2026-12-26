@@ -1,0 +1,12 @@
+import axios from 'axios';
+const api=axios.create({baseURL:'/api',timeout:30000});
+export const getOverview=()=>api.get('/monitoring/overview').then(r=>r.data);
+export const getModels=()=>api.get('/models').then(r=>r.data.items);
+export const getAlerts=()=>api.get('/alerts').then(r=>r.data.items);
+export const getInvestigations=()=>api.get('/investigations').then(r=>r.data.items);
+export const runDemo=()=>api.post('/demo/run').then(r=>r.data);
+export const diagnose=id=>api.post(`/diagnosis/${id}`,{}).then(r=>r.data);
+export const drift=id=>api.post('/drift/analyze',{}, {params:{model_id:id}}).then(r=>r.data);
+export const getSettings=()=>Promise.all([api.get('/health'),api.get('/snowflake/test'),api.get('/settings')]).then(([health,snow,config])=>({health:health.data,snow:snow.data,config:config.data}));
+export const getDependencies=()=>api.get('/system/dependencies').then(r=>r.data);
+export default api;
